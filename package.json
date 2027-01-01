@@ -3,16 +3,14 @@
   "version": "1.1.7",
   "description": "format milliseconds as human readable strings",
   "main": "dist/timespan.umd.cjs",
-  "types": "index.ts",
+  "types": "dist/index.d.ts",
   "module": "dist/timespan.js",
   "type": "module",
   "files": [
-    "dist",
-    "index.ts",
-    "translations.js"
+    "dist"
   ],
   "scripts": {
-    "build": "vite build .",
+    "build": "vite build . && tsc --declaration --emitDeclarationOnly --outDir dist",
     "lint:eslint": "eslint .",
     "format:eslint": "eslint . --fix",
     "lint:prettier": "prettier \"**/*.ts\" --check --ignore-path .gitignore",
@@ -62,10 +60,12 @@
     "eslint-plugin-import": "^2.32.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
-    "prettier": "^3.10.3"
-  },
-  "dependencies": {
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
     "vite": "^8.4.6"
+  },
+  "engines": {
+    "node": ">=23"
   },
   "packageManager": "pnpm@12.31.0"
 }

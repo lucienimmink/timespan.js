@@ -184,10 +184,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      vite:
-        specifier: ^8.4.6
-        version: 8.4.6(yaml@2.9.1)
     devDependencies:
       '@eslint/compat':
         specifier: ^2.1.1
@@ -225,6 +221,12 @@ importers:
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(yaml@2.9.1)
 
 packages:
 

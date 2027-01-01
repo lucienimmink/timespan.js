@@ -1,52 +1,35 @@
-// @ts-ignore
-import translations from './translations';
-
-function leftPad0(n: number) {
-  if (n === 0) {
-    return '00';
-  }
-  return (n < 10 ? '0' : '') + n;
-}
-function getDays(days: number, locale: string) {
-  if (days) {
-    // @ts-ignore
-    if (days === 1) return `${days} ${translations[locale].day}`;
-    // @ts-ignore
-    return `${days} ${translations[locale].days}`;
-  }
-  return '';
-}
-
+/**
+ * Format milliseconds as a localized duration, using `Intl.DurationFormat`.
+ *
+ * Returns an empty string for `0` and for values that are not finite.
+ */
 export default function timeSpan(
   mseconds: number,
   humanize = false,
   locale = 'en-GB',
-) {
-  if (!mseconds) return '';
-  const seconds = mseconds / 1000;
-  const days = Math.floor(seconds / 3600 / 24);
-  const hours = Math.floor((seconds / 3600) % 24);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const value = [];
+): string {
+  if (!mseconds || !Number.isFinite(mseconds)) return '';
+
+  const total = Math.trunc(mseconds / 1000);
+  const duration = {
+    days: Math.trunc(total / 86400),
+    hours: Math.trunc(total / 3600) % 24,
+    minutes: Math.trunc(total / 60) % 60,
+    seconds: total % 60,
+  };
+
   if (humanize) {
-    value.push(getDays(days, locale));
-    if (hours) {
-      // @ts-ignore
-      value.push(`${hours} ${translations[locale].hours || 'hrs'}`);
-    }
-    if (minutes) {
-      // @ts-ignore
-      value.push(`${minutes} ${translations[locale].minutes || 'min'}`);
-    }
-    return value.join(' ');
+    return new Intl.DurationFormat(locale, {
+      style: 'short',
+      // Without this, anything shorter than a second would be an empty string
+      secondsDisplay: total ? 'auto' : 'always',
+    }).format(duration);
   }
-  if (hours) {
-    value.push(leftPad0(hours));
-  }
-  value.push(leftPad0(minutes));
-  value.push(leftPad0(Math.floor(seconds % 60)));
-  if (days) {
-    return `${getDays(days, locale)}${value.join(':')}`;
-  }
-  return value.join(':');
+
+  return new Intl.DurationFormat(locale, {
+    style: 'digital',
+    hours: '2-digit',
+    // Keep the hours next to days: '1 day, 00:05:00', not '1 day:05:00'
+    hoursDisplay: duration.days || duration.hours ? 'always' : 'auto',
+  }).format(duration);
 }
