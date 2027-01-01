@@ -2,7 +2,8 @@
   "name": "@addasoft/timespan",
   "version": "1.1.6",
   "description": "format milliseconds as human readable strings",
-  "main": "index.ts",
+  "main": "dist/timespan.umd.cjs",
+  "types": "index.ts",
   "module": "dist/timespan.js",
   "type": "module",
   "files": [
@@ -18,7 +19,7 @@
     "format:prettier": "prettier \"**/*.ts\" --write --ignore-path .gitignore",
     "lint": "pnpm run lint:eslint && pnpm run lint:prettier",
     "format": "pnpm run format:eslint && pnpm run format:prettier",
-    "test": "echo \"Warn: no test specified\" && exit 0",
+    "test": "pnpm run build && node --test",
     "prepare": "husky",
     "prepublishOnly": "pnpm run build",
     "preversion": "pnpm run test",
