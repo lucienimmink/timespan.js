@@ -16,13 +16,13 @@
     "format:eslint": "eslint . --fix",
     "lint:prettier": "prettier \"**/*.ts\" --check --ignore-path .gitignore",
     "format:prettier": "prettier \"**/*.ts\" --write --ignore-path .gitignore",
-    "lint": "npm run lint:eslint && npm run lint:prettier",
-    "format": "npm run format:eslint && npm run format:prettier",
+    "lint": "pnpm run lint:eslint && pnpm run lint:prettier",
+    "format": "pnpm run format:eslint && pnpm run format:prettier",
     "test": "echo \"Warn: no test specified\" && exit 0",
     "prepare": "husky install",
-    "prepublishOnly": "npm run build",
-    "preversion": "npm run test",
-    "version": "npm run build",
+    "prepublishOnly": "pnpm run build",
+    "preversion": "pnpm run test",
+    "version": "pnpm run build",
     "postversion": "git push && git push --tags"
   },
   "repository": {
@@ -41,7 +41,7 @@
   },
   "lint-staged": {
     "*.ts": [
-      "npm run format"
+      "pnpm run format"
     ]
   },
   "eslintConfig": {
@@ -52,21 +52,19 @@
   "devDependencies": {
     "@eslint/compat": "^2.0.0",
     "@eslint/eslintrc": "^3.3.0",
-    "@typescript-eslint/eslint-plugin": "^8.26.1",
-    "@typescript-eslint/parser": "^8.26.1",
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/eslint-plugin": "^8.79.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-html": "^8.1.2",
-    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-import": "^2.32.0",
     "husky": "^9.0.0",
     "lint-staged": "^17.0.0",
     "prettier": "^3.0.0"
   },
-  "volta": {
-    "node": "26.15.1",
-    "npm": "12.2.3"
-  },
   "dependencies": {
     "vite": "^8.0.0"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

@@ -5,7 +5,7 @@ Format milliseconds as human-readable strings.
 ## Install
 
 ```bash
-npm install @addasoft/timespan
+pnpm add @addasoft/timespan
 ```
 
 ## Use

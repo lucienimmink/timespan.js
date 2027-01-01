@@ -21,9 +21,9 @@ export default [
     ignores: ['node_modules', 'dist', 'dev-dist', 'scripts'],
   },
 
+  js.configs.recommended,
   ...fixupConfigRules(
     compat.extends(
-      'eslint:recommended',
       'plugin:@typescript-eslint/eslint-recommended',
       'plugin:@typescript-eslint/recommended',
       'plugin:import/errors',
