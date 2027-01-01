@@ -19,7 +19,7 @@
     "lint": "pnpm run lint:eslint && pnpm run lint:prettier",
     "format": "pnpm run format:eslint && pnpm run format:prettier",
     "test": "echo \"Warn: no test specified\" && exit 0",
-    "prepare": "husky install",
+    "prepare": "husky",
     "prepublishOnly": "pnpm run build",
     "preversion": "pnpm run test",
     "version": "pnpm run build",
