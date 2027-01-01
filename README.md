@@ -2,7 +2,10 @@
 
 Format milliseconds as human-readable strings.
 
-Since 2.0.0 this is a thin wrapper around [`Intl.DurationFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat), which is part of the web platform. For new code, [use that directly](#without-this-package).
+> [!WARNING]
+> This package is deprecated and no longer maintained. Use [`Intl.DurationFormat`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat) instead, which is part of the web platform. See [how to replace this package](#without-this-package).
+
+Version 2.0.0, the last release, is a thin wrapper around `Intl.DurationFormat`.
 
 ## Install
 
